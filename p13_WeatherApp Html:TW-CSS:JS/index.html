@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Weather App</title>
+       <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+       <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-gradient-to-br from-black via-[#2b2b40] to-[#3c2f4f] text-white min-h-screen">
+
+
+       <div class="wrapper w-[100vw] h-[100vh]">
+              <h1 class="text-4xl text-center mt-[3rem]">WEATHER APP</h1>
+
+              <div class="tab-container flex justify-between max-w-[570px] w-[90%] text-xl mx-auto mt-[5rem]">
+                     <p class="tab p-2 cursor-pointer font-light tracking-wider" data-userWeather>Your Weather</p>
+                     <p class="tab p-2 cursor-pointer font-light tracking-wider" data-searchWeather>Search Weather</p>       
+              </div>
+
+              <div class="weather-container flex flex-col justify-center items-center mt-[5rem] my-[4rem]">
+                     <!-- grant location container -->
+                     <div class="grant-location-container hidden flex flex-col justify-center items-center gap-3">
+                            <img src="maps.jpeg" class="rounded-full" width="90" height="90" loading="lazy">
+                            <h2 class="text-3xl tracking-wide">Grant Location Access</h2>
+                            <p>Allow Access to Get Weather Information</p>
+                            <button class="btn rounded-[4px] mt-5 bg-green-400/70 px-4 py-1 font-medium uppercase" data-grantAccess>Grant Access</button>
+                     </div>
+
+
+                     <!-- search weather form -->
+                     <form class="form-container hidden w-[540px] items-center justify-center flex gap-2" data-searchForm>
+                            <input placeholder="Search for City..." class="text-xl w-full bg-[#7D7584]/60 p-1 rounded-[3px] border border-transparent focus:border-white focus:outline-none" data-searchInput>
+                            <button class="btn text-xl bg-[#7D7584]/60 rounded-full h-[2.5rem] w-[2.7rem]" type="submit" >🔎</button>
+                     </form>
+
+
+                     <!-- loading screen container -->
+                     <div class="loading-container hidden">
+                            <img src="load..gif" width="150" height="150" class="rounded-full opacity-20 mx-auto">
+                            <p>Loading</p>
+                     </div>
+
+
+                     <!-- show weather info -->
+                     <div class="user-info-container mx-auto hidden">
+
+                            <!-- city name and flag -->
+                            <div class="name flex gap-3 my-5 justify-center items-center">
+                                   <p data-cityName class="text-4xl tracking-wider font-light"></p>
+                                   <img data-countryIcon class="h-6 w-7">
+                            </div>
+
+                            <!-- weather description -->
+                            <p data-weatherDesc class="text-lg tracking-wider text-center mt-5"></p>
+
+                            <!-- weather Icon -->
+                            <img data-weatherIcon class="mx-auto h-15 w-17">
+
+                            <!-- temperature -->
+                            <p data-temp class="text-4xl text-center font-bold mt-2 mb-7"></p>
+
+                            <!-- 3 cards for weather info -->
+                            <div class="parameter-container flex gap-5 justify-center">
+                                   
+                                   <!-- card 1 -->
+                                   <div class="parameter flex flex-col gap-1 items-center justify-center bg-[#7D7584]/60 py-5 px-9 rounded-[5px] h-full w-full">
+                                          <p class="text-4xl">🌬️</p>
+                                          <p class="text-xl font-extralight tracking-widest uppercase">Windspeed</p>
+                                          <p data-windspeed class="font-light tracking-widest text-xl"></p>
+                                   </div>
+
+                                    <!-- card 2 -->
+                                   <div class="parameter flex flex-col gap-1 items-center justify-center bg-[#7D7584]/60 py-5 px-9 rounded-[5px] h-full w-full">
+                                          <p class="text-4xl">💦</p>
+                                          <p class="text-xl font-extralight tracking-widest uppercase">Humidity</p>
+                                          <p data-humidity class="font-light tracking-widest text-xl"></p>
+                                   </div>
+
+                                    <!-- card 3 -->
+                                   <div class="parameter flex flex-col gap-1 items-center justify-center bg-[#7D7584]/60 py-5 px-11 rounded-[5px] h-full w-full">
+                                          <p class="text-4xl">☁️</p>
+                                          <p class="text-xl font-extralight tracking-widest uppercase">Clouds</p>
+                                          <p data-cloudiness class="font-light tracking-widest text-xl"></p>
+                                   </div>
+
+                            </div>
+
+                     </div>
+
+                     <!-- error container -->
+                     <div class="error-img hidden flex mt-9 flex-col gap-4 items-center" id="errorDiv">
+                            <img src="_.gif" class="h-[15rem] w-[27rem] rounded-[5px]" alt="City not found!">
+                            <p class="text-xl text-red-500">City Not Found</p>
+                     </div>
+
+
+              </div>
+
+       </div>
+
+       
+       <script src="script.js"></script> 
+</body>
+</html>
